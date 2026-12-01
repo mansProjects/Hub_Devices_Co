@@ -397,13 +397,9 @@ class _PrecommanderFormPageState extends State<PrecommanderFormPage> {
             ),
             const SizedBox(height: 22),
             _buildPreuve(),
-            
-                        const SizedBox(height: 22),
-            _buildPreuve(),
             const SizedBox(height: 18),
             const Text(
-              'Avez-vous déjà discuté avec nous sur WhatsApp ? '
-              'Sinon, écrivez-nous avant de confirmers.',
+              'Si pas encore fait? :',
               textAlign: TextAlign.center,
               style: TextStyle(color: _texteDoux, fontSize: 14, height: 1.4),
             ),
