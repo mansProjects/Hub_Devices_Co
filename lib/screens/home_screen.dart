@@ -14,6 +14,15 @@ import 'cart_screen.dart';
 import 'product_detail_screen.dart';
 import '../screens/login_page.dart';
 
+// Mélangée une seule fois à chaque chargement du site
+final List<Product> _produitsMelanges = () {
+  final melanges = List<Product>.of(allProducts)..shuffle();
+  return [
+    ...melanges.where((p) => p.inStock),
+    ...melanges.where((p) => !p.inStock),
+  ];
+}();
+
 class HomeScreen extends StatelessWidget {
   final String _urlFacebook = "https://www.facebook.com/share/1DgYxwmGfY/";
   final String _urlInstagram =
@@ -238,7 +247,7 @@ class HomeScreen extends StatelessWidget {
                   return Wrap(
                     spacing: spacing,
                     runSpacing: spacing,
-                    children: allProducts.map((product) {
+                    children: _produitsMelanges.map((product)  {
                       // Structure visuelle brute  carte produit
                       Widget customCard = Container(
                         width: cardWidth,
