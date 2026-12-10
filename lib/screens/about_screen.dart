@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -275,7 +275,7 @@ class HubDevicesPage extends StatelessWidget {
 
   // Helper Widget : Créateur de boutons élégants
   Widget _buildContactButton({
-    required dynamic icon,
+    required IconData icon,
     required String label,
     required Color color,
     Color iconColor = Colors.white,
@@ -301,9 +301,7 @@ class HubDevicesPage extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-                icon is FaIconData
-                ? FaIcon(icon, color: iconColor, size: 20)
-                : Icon(icon as IconData, color: iconColor, size: 20),
+            Icon(icon, color: iconColor, size: 20),
             const SizedBox(width: 10),
             Text(
               label,
@@ -321,7 +319,7 @@ class HubDevicesPage extends StatelessWidget {
 
   // Helper Widget : Boutons réseaux sociaux minimalistes
   Widget _buildSocialIconButton({
-    required FaIconData icon,
+    required IconData icon,
     required VoidCallback onTap,
   }) {
     return InkWell(
@@ -334,7 +332,7 @@ class HubDevicesPage extends StatelessWidget {
           color: Colors.white.withValues(alpha: 0.05),
           border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
         ),
-        child: FaIcon(icon, color: Colors.white, size: 22),
+        child: Icon(icon, color: Colors.white, size: 22),
       ),
     );
   }
