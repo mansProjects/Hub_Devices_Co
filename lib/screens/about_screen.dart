@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -142,7 +142,7 @@ class HubDevicesPage extends StatelessWidget {
                       // Bouton WhatsApp
                       Expanded(
                         child: _buildContactButton(
-                          icon: FontAwesomeIcons.whatsapp,
+                          icon: FaIcon(FontAwesomeIcons.whatsapp),
                           label: "WhatsApp",
                           color: const Color(0xFF25D366),
                           onTap: () async {
@@ -162,7 +162,7 @@ class HubDevicesPage extends StatelessWidget {
                       // Bouton Appel
                       Expanded(
                         child: _buildContactButton(
-                          icon: Icons.phone_in_talk_rounded,
+                          icon: FaIcon(FontAwesomeIcons.phone),
                           label: "Appeler",
                           color: Colors.white,
                           iconColor: const Color(0xFF0D47A1),
@@ -198,8 +198,8 @@ class HubDevicesPage extends StatelessWidget {
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
-                            Icons.mail_outline_rounded,
+                          FaIcon(
+                            FontAwesomeIcons.envelope,
                             color: Colors.white70,
                             size: 20,
                           ),
@@ -224,12 +224,12 @@ class HubDevicesPage extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       _buildSocialIconButton(
-                        icon: FontAwesomeIcons.facebook,
+                        icon: FaIcon(FontAwesomeIcons.facebook, color: Colors.white,size:22),
                         onTap: () => _launchURL(_urlFacebook),
                       ),
                       const SizedBox(width: 30),
                       _buildSocialIconButton(
-                        icon: FontAwesomeIcons.instagram,
+                        icon: FaIcon(FontAwesomeIcons.instagram, color: Colors.white,size:22)  ,
                         onTap: () => _launchURL(_urlInstagram),
                       ),
                     ],
@@ -275,7 +275,7 @@ class HubDevicesPage extends StatelessWidget {
 
   // Helper Widget : Créateur de boutons élégants
   Widget _buildContactButton({
-    required IconData icon,
+    required Widget icon,
     required String label,
     required Color color,
     Color iconColor = Colors.white,
@@ -301,7 +301,7 @@ class HubDevicesPage extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: iconColor, size: 20),
+            icon,
             const SizedBox(width: 10),
             Text(
               label,
@@ -319,7 +319,7 @@ class HubDevicesPage extends StatelessWidget {
 
   // Helper Widget : Boutons réseaux sociaux minimalistes
   Widget _buildSocialIconButton({
-    required IconData icon,
+    required Widget icon,
     required VoidCallback onTap,
   }) {
     return InkWell(
@@ -332,7 +332,7 @@ class HubDevicesPage extends StatelessWidget {
           color: Colors.white.withValues(alpha: 0.05),
           border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
         ),
-        child: Icon(icon, color: Colors.white, size: 22),
+        child: icon,
       ),
     );
   }
