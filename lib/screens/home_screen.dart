@@ -13,8 +13,9 @@ import '../models/product.dart';
 import 'cart_screen.dart';
 import 'product_detail_screen.dart';
 import '../screens/login_page.dart';
+import '../screens/precommander_form_page.dart';
 
-// Mélangée une seule fois à chaque chargement du site
+// Faire apparaitre les produits(articles) en mode aleatoire (sfuffle)
 final List<Product> _produitsMelanges = () {
   final melanges = List<Product>.of(allProducts)..shuffle();
   return [
@@ -114,12 +115,12 @@ class HomeScreen extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(Icons.star, color: AppConstants.primaryBlue),
-              title: const Text("Redmi Products"),
+              title: const Text("Précommander"),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const RedMiPage()),
+                  MaterialPageRoute(builder: (_) => const PrecommanderFormPage()),
                 );
               },
             ),
@@ -185,7 +186,7 @@ class HomeScreen extends StatelessWidget {
                           dotSize: 4,
                           indicatorBgPadding: 5.0,
                           boxFit: BoxFit
-                              .contain, // 👈 Remplit entièrement le conteneur en ajustant l'image dynamiquement
+                              .contain, // Remplit entièrement le conteneur en ajustant l'image dynamiquement
                         ),
                       ),
                     ),
