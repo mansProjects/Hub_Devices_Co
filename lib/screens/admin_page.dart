@@ -1,5 +1,9 @@
 import 'package:hub_devices_co/constants/app_constants.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'stock_board.dart';
+
 
 class AdminPage extends StatefulWidget {
   const AdminPage({super.key});
@@ -22,26 +26,67 @@ class _AdminPageState extends State<AdminPage> {
     super.dispose();
   }
 
-  void _seConnecter() {
+  Future<void> _seConnecter() async {
+    debugPrint('1. Bouton cliqué');
+
+    // trim() enlève les espaces au début et à la fin
+    final email = _emailController.text.trim();
+    // Forme attendue : texte@texte.texte
+    final formatEmail = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
+    // Un seul setState, pour afficher ou effacer les erreurs
     setState(() {
-      // trim() enlève les espaces au début et à la fin
-      final email = _emailController.text.trim();
-
-      // Forme attendue : texte@texte.texte, sans espaces
-      final formatEmail = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
-
-      setState(() {
-        // hasMatch vérifie que l'e-mail respecte la forme
-        _erreurEmail = formatEmail.hasMatch(email)
-            ? null
-            : 'Adresse e-mail invalide';
-
-        _erreurMotDePasse = _passwordController.text.length < 6
-            ? 'Au moins 6 caractères'
-            : null;
-      });
-      if (_erreurEmail != null || _erreurMotDePasse != null) return;
+      _erreurEmail = formatEmail.hasMatch(email)
+          ? null
+          : 'Adresse e-mail invalide';
+      _erreurMotDePasse = _passwordController.text.length < 6
+          ? 'Au moins 6 caractères'
+          : null;
     });
+
+    // On s'arrête si un champ est incorrect
+    if (_erreurEmail != null || _erreurMotDePasse != null) return;
+
+    debugPrint('2. Saisies valides');
+
+    try {
+      // Firebase vérifie les identifiants
+      final resultat = await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: email,
+        password: _passwordController.text,
+      );
+      debugPrint('3. Connexion réussie');
+
+      // Lit la fiche admin qui porte l'UID du compte
+      final fiche = await FirebaseFirestore.instance
+          .collection('admins')
+          .doc(resultat.user!.uid)
+          .get();
+      debugPrint('4. Fiche admin trouvée : ${fiche.exists}');
+
+      // La page a pu être fermée pendant l'attente
+      if (!mounted) return;
+
+      if (fiche.exists) {
+        // Ouvre le tableau de bord à la place de la connexion
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const StockBoard()),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Ce compte n’est pas administrateur')),
+        );
+      }
+    } on FirebaseException catch (e) {
+      debugPrint('Erreur Firebase : ${e.code}');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Échec de la connexion (${e.code})')),
+      );
+    } catch (e) {
+      debugPrint('Erreur : $e');
+    }
   }
 
   // Évite de répéter le même style pour les deux champs
