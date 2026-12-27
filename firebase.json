@@ -1,17 +1,1 @@
-{
-  "hosting": {
-     "site": "hubdevicesco",
-    "public": "build/web",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
-    ],
-    "rewrites": [
-      {
-        "source": "**",
-        "destination": "/index.html"
-      }
-    ]
-  }
-}
+{"hosting":{"site":"hubdevicesco","public":"build/web","ignore":["firebase.json","**/.*","**/node_modules/**"],"rewrites":[{"source":"**","destination":"/index.html"}]},"flutter":{"platforms":{"android":{"default":{"projectId":"hubdevicesco","appId":"1:837374591771:android:80628bca05f540ba5309be","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"hubdevicesco","configurations":{"android":"1:837374591771:android:80628bca05f540ba5309be","ios":"1:837374591771:ios:d922120476b617af5309be","web":"1:837374591771:web:91b09ded4ca610ab5309be"}}}}}}

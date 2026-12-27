@@ -1,6 +1,5 @@
 import 'package:hub_devices_co/constants/app_constants.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 
 class AdminPage extends StatefulWidget {
   const AdminPage({super.key});
@@ -11,37 +10,38 @@ class AdminPage extends StatefulWidget {
 
 class _AdminPageState extends State<AdminPage> {
   final _passwordController = TextEditingController();
-  final _phoneController = TextEditingController();
-  String? _erreurTelephone;
+  final _emailController = TextEditingController();
+  String? _erreurEmail;
   String? _erreurMotDePasse;
   bool _masquerMotDePasse = true;
 
   @override
   void dispose() {
-    _phoneController.dispose();
+    _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
   void _seConnecter() {
     setState(() {
-      _erreurTelephone = _phoneController.text.length != 9
-          ? 'Entrez les 9 chiffres du numéro'
-          : null;
+      // trim() enlève les espaces au début et à la fin
+      final email = _emailController.text.trim();
 
-      _erreurMotDePasse = _passwordController.text.length < 6
-          ? 'Au moins 6 caractères'
-          : null;
+      // Forme attendue : texte@texte.texte, sans espaces
+      final formatEmail = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
+      setState(() {
+        // hasMatch vérifie que l'e-mail respecte la forme
+        _erreurEmail = formatEmail.hasMatch(email)
+            ? null
+            : 'Adresse e-mail invalide';
+
+        _erreurMotDePasse = _passwordController.text.length < 6
+            ? 'Au moins 6 caractères'
+            : null;
+      });
+      if (_erreurEmail != null || _erreurMotDePasse != null) return;
     });
-
-    // S'il y a une erreur, "return" arrête la méthode ici
-    if (_erreurTelephone != null || _erreurMotDePasse != null) return;
-    FocusScope.of(context).unfocus();
-
-    // Message provisoire
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Saisies valides')));
   }
 
   // Évite de répéter le même style pour les deux champs
@@ -113,20 +113,20 @@ class _AdminPageState extends State<AdminPage> {
             const SizedBox(height: 24),
 
             // Champ numéro de téléphone
+            // Champ adresse e-mail
             TextField(
-              controller: _phoneController,
-              keyboardType: TextInputType.phone,
+              controller: _emailController,
+              // Clavier avec le symbole @
+              keyboardType: TextInputType.emailAddress,
+              // La touche du clavier passe au mot de passe
               textInputAction: TextInputAction.next,
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                LengthLimitingTextInputFormatter(9),
-              ],
+              // Pas de correction automatique sur une adresse
+              autocorrect: false,
               decoration: _styleChamp(
-                'Numéro de téléphone',
-                Icons.phone_outlined,
-              ).copyWith(prefixText: '+243 ', errorText: _erreurTelephone),
+                'Adresse e-mail',
+                Icons.mail_outline,
+              ).copyWith(errorText: _erreurEmail),
             ),
-
             const SizedBox(height: 16),
 
             // Champ mot de passe
