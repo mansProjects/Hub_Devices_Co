@@ -14,6 +14,7 @@ import 'cart_screen.dart';
 import 'product_detail_screen.dart';
 import '../screens/login_page.dart';
 import '../screens/precommander_form_page.dart';
+import '../screens/admin_page.dart';
 
 // Faire apparaitre les produits(articles) en mode aleatoire (sfuffle)
 final List<Product> _produitsMelanges = () {
@@ -78,6 +79,14 @@ class HomeScreen extends StatelessWidget {
               MaterialPageRoute(builder: (_) => const CartScreen()),
             ),
           ),
+           IconButton(
+            tooltip: 'Connexion',
+             icon : const Icon(Icons.login_outlined, color: Colors.blue),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const AdminPage()),
+            ),
+           )
         ],
       ),
       drawer: Drawer(
@@ -178,9 +187,7 @@ class HomeScreen extends StatelessWidget {
                             AssetImage("assets/images/banier.jpg"),
                             AssetImage("assets/images/Banner website 2.png"),
                             AssetImage("assets/images/Banner website 7.jpg"),
-
                             AssetImage("assets/images/Banner website 3.png"),
-
                             AssetImage("assets/images/Banner website 4.png"),
                           ],
                           dotSize: 4,

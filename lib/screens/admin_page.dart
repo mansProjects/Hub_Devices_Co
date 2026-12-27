@@ -1,0 +1,245 @@
+import 'package:hub_devices_co/constants/app_constants.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+
+class AdminPage extends StatefulWidget {
+  const AdminPage({super.key});
+
+  @override
+  State<AdminPage> createState() => _AdminPageState();
+}
+
+class _AdminPageState extends State<AdminPage> {
+  final _passwordController = TextEditingController();
+  final _phoneController = TextEditingController();
+  String? _erreurTelephone;
+  String? _erreurMotDePasse;
+  bool _masquerMotDePasse = true;
+
+  @override
+  void dispose() {
+    _phoneController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  void _seConnecter() {
+    setState(() {
+      _erreurTelephone = _phoneController.text.length != 9
+          ? 'Entrez les 9 chiffres du numéro'
+          : null;
+
+      _erreurMotDePasse = _passwordController.text.length < 6
+          ? 'Au moins 6 caractères'
+          : null;
+    });
+
+    // S'il y a une erreur, "return" arrête la méthode ici
+    if (_erreurTelephone != null || _erreurMotDePasse != null) return;
+    FocusScope.of(context).unfocus();
+
+    // Message provisoire
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Saisies valides')));
+  }
+
+  // Évite de répéter le même style pour les deux champs
+  InputDecoration _styleChamp(String texte, IconData icone) {
+    OutlineInputBorder bordure(Color couleur, double epaisseur) {
+      return OutlineInputBorder(
+        borderRadius: BorderRadius.circular(30),
+        borderSide: BorderSide(color: couleur, width: epaisseur),
+      );
+    }
+
+    return InputDecoration(
+      //place holder(hintText)
+      hintText: texte,
+      prefixIcon: Icon(icone),
+      filled: true,
+      fillColor: Colors.white,
+      enabledBorder: bordure(const Color(0xFFCFDBE6), 1),
+      focusedBorder: bordure(const Color(0xFF1F6FC4), 2),
+      errorBorder: bordure(Colors.red, 1),
+      focusedErrorBorder: bordure(Colors.red, 2),
+    );
+  }
+
+  Widget _buildBoutonConnexion() {
+    // Le Container dessine le dégradé derrière le bouton
+    return Container(
+      // Hauteur du bouton
+      height: 54,
+      decoration: BoxDecoration(
+        color: AppConstants.primaryBlue,
+        borderRadius: BorderRadius.circular(30),
+      ),
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.transparent,
+          shadowColor: Colors.black12,
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30),
+          ),
+        ),
+        onPressed: _seConnecter,
+        child: const Text(
+          'Se connecter',
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppConstants.scaffoldBg,
+      appBar: AppBar(
+        backgroundColor: AppConstants.primaryBlue,
+        // Couleur de la flèche et du titre
+        foregroundColor: Colors.white,
+        title: const Text('Connexion'),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _buildHeader(),
+
+            const SizedBox(height: 24),
+
+            // Champ numéro de téléphone
+            TextField(
+              controller: _phoneController,
+              keyboardType: TextInputType.phone,
+              textInputAction: TextInputAction.next,
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+                LengthLimitingTextInputFormatter(9),
+              ],
+              decoration: _styleChamp(
+                'Numéro de téléphone',
+                Icons.phone_outlined,
+              ).copyWith(prefixText: '+243 ', errorText: _erreurTelephone),
+            ),
+
+            const SizedBox(height: 16),
+
+            // Champ mot de passe
+            TextField(
+              controller: _passwordController,
+              obscureText: _masquerMotDePasse,
+              textInputAction: TextInputAction.done,
+              decoration: _styleChamp('Mot de passe', Icons.lock_outline)
+                  .copyWith(
+                    errorText: _erreurMotDePasse,
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _masquerMotDePasse
+                            ? Icons.visibility_off
+                            : Icons.visibility,
+                      ),
+
+                      onPressed: () {
+                        setState(() {
+                          _masquerMotDePasse = !_masquerMotDePasse;
+                        });
+                      },
+                    ),
+                  ),
+            ),
+            const SizedBox(height: 24),
+
+            // Notre bouton en dégradé (partie B)
+            _buildBoutonConnexion(),
+
+            const SizedBox(height: 8),
+
+            // Lien discret, sous forme de texte cliquable
+            TextButton(
+              onPressed: () {
+                // À compléter quand la page de récupération existera
+              },
+              child: const Text('Mot de passe oublié ?'),
+            ),
+
+            // Row place les éléments côte à côte
+            Row(
+              // Centre la ligne horizontalement
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text('Pas encore de compte ?'),
+                TextButton(
+                  onPressed: () {
+                    // À compléter avec la page d'inscription
+                  },
+                  child: const Text('Créer un compte'),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(24),
+      child: Container(
+        height: 190,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF0D3B7A), Color(0xFF45B1F2)],
+          ),
+        ),
+        child: Stack(
+          children: [
+            Positioned(top: -40, right: -30, child: _buildCircle(150)),
+            Positioned(bottom: -30, left: 90, child: _buildCircle(80)),
+            const Padding(
+              padding: EdgeInsets.all(24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'Bienvenue',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: 8),
+                  Text(
+                    'Connectez-vous pour plus de fonctionnalités ',
+                    style: TextStyle(color: Colors.white70, fontSize: 14),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // les boules transparentes derrieres
+  Widget _buildCircle(double size) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: Colors.white.withValues(alpha: 0.12),
+      ),
+    );
+  }
+}

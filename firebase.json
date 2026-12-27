@@ -1,5 +1,6 @@
 {
   "hosting": {
+     "site": "hubdevicesco",
     "public": "build/web",
     "ignore": [
       "firebase.json",
