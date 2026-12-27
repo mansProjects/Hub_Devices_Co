@@ -111,8 +111,7 @@ class _EnregistrerSortiePageState extends State<EnregistrerSortiePage> {
           // Prix de vente d'une pièce
           TextField(
             controller: _prix,
-            keyboardType:
-                const TextInputType.numberWithOptions(decimal: true),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
             decoration: _style('Prix de vente unitaire (\$)'),
           ),
           const SizedBox(height: 20),
@@ -125,6 +124,24 @@ class _EnregistrerSortiePageState extends State<EnregistrerSortiePage> {
           const SizedBox(height: 24),
           FilledButton(
             onPressed: _envoi ? null : _enregistrer,
+            style: FilledButton.styleFrom(
+              backgroundColor: AppConstants.primaryBlue, // Couleur de fond
+              foregroundColor: Colors.white, // Couleur du texte et de l'icône
+              disabledBackgroundColor:
+                  Colors.grey.shade300, // Fond si onPressed est null
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+              minimumSize: const Size(
+                150,
+                48,
+              ), // Taille minimale (largeur, hauteur)
+              textStyle: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
             child: Text(_envoi ? 'Enregistrement...' : 'Enregistrer'),
           ),
         ],
